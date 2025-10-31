@@ -1,20 +1,21 @@
 
 from yt_dlp import YoutubeDL
 
-def exibir_menu():
-    print("\nBaixador de Vídeos")
-    print("1 - Baixar vídeo completo")
-    print("2 - Baixar áudio")
-    print("3 - Fechar")
-
-
 links = []
-
 
 def baixar_video():
 
-    url = input("Insira a url do video: ")
+    if not links:
+        url = input("Insira a url do video: ")
+        baixar_v_func(url)
+    else:
+        while links:
+            for url in links:
+                baixar_v_func(url)
+                links.remove(url)
+                
 
+def baixar_v_func(url):
     ydl_opts = {
         'format': 'bestvideo+bestaudio/best',
         'outtmpl': '%(title)s.%(ext)s',
@@ -26,13 +27,10 @@ def baixar_video():
         'no_warnings': True,
     }
 
-
     with YoutubeDL(ydl_opts) as ydl:
-        ydl.download([url])
+        ydl.download(url)
 
-def baixar_audio():
-
-    url = input("Insira a url do video: ")
+def baixar_a_func(url):
 
     ydl_opts = {
         'format': 'bestaudio/best',
@@ -50,16 +48,52 @@ def baixar_audio():
     with YoutubeDL(ydl_opts) as ydl:
         ydl.download(url)
 
+
+def baixar_audio():
+
+    if not links:
+        url = input("Insira a url do video: ")
+        baixar_a_func(url)
+    else:
+        while links:
+            for url in links:
+                baixar_a_func(url)
+                links.remove(url)
+
+
+
+def adicionar_link():
+    link_barra = input("Adicione o link do vídeo: ")
+    if link_barra != '':
+        links.append(link_barra)
+        print("Vídeo adicionado para download")
+    else:
+        print("Adicione um link de vídeo!") 
+
+
+
+def exibir_menu():
+    print("\nBaixador de Vídeos")
+    print("1 - Adicionar link a fila")
+    print("2 - Baixar vídeo completo")
+    print("3 - Baixar áudio")
+    print("4 - Fechar")
+
+
 while True :
     exibir_menu()
     escolha = input("Digite a opção: ")
 
     if escolha == "1":
-        baixar_video()
+        adicionar_link()
     elif escolha == "2":
-        baixar_audio()
+        baixar_video()
     elif escolha == "3":
+        baixar_audio()
+    elif escolha == "4":
         print("Fechando programa... Até")
         break
     else:
         print("Opção ínvalida")
+
+
