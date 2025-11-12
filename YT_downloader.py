@@ -7,7 +7,10 @@ def baixar_video():
 
     if not links:
         url = input("Insira a url do video: ")
-        baixar_v_func(url)
+        if url == "0":
+            return
+        else:
+            baixar_v_func(url)
     else:
         while links:
             for url in links:
@@ -53,7 +56,10 @@ def baixar_audio():
 
     if not links:
         url = input("Insira a url do video: ")
-        baixar_a_func(url)
+        if url == "0":
+            return
+        else:
+            baixar_a_func(url)
     else:
         while links:
             for url in links:
@@ -64,23 +70,33 @@ def baixar_audio():
 
 def adicionar_link():
     link_barra = input("Adicione o link do vídeo: ")
-    if link_barra != '':
-        links.append(link_barra)
-        print("Vídeo adicionado para download")
+    if link_barra == "0":
+        return
+    elif link_barra == "2":
+        baixar_video()
+    elif link_barra == "3":
+        baixar_audio()
     else:
-        print("Adicione um link de vídeo!") 
+        if link_barra != '':
+            links.append(link_barra)
+            print("Vídeo adicionado para download")
+            adicionar_link()
+        else:
+            print("Adicione um link de vídeo!")
+            adicionar_link()
 
 
 
 def exibir_menu():
     print("\nBaixador de Vídeos")
+    print("0 - Voltar ao menu")
     print("1 - Adicionar link a fila")
     print("2 - Baixar vídeo completo")
     print("3 - Baixar áudio")
     print("4 - Fechar")
 
 
-while True :
+while True:
     exibir_menu()
     escolha = input("Digite a opção: ")
 
