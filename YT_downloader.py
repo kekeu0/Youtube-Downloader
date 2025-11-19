@@ -2,23 +2,33 @@ import customtkinter as ctk
 from yt_dlp import YoutubeDL
 
 #FrontEnd
-'''
+
 ctk.set_appearance_mode('dark')
 
 app = ctk.CTk()
 app.title('YT Downloader')
-app.geometry('700x450')
+app.geometry('700x350')
+
+cp_yt = ctk.CTkLabel(app,text='YT Downloader')
+cp_yt.pack(pady=10)
+
+cp_url = ctk.CTkEntry(app,placeholder_text="URL")
+cp_url.pack(pady=10)
+
+
+
+ctk.CTkButton(app,text='Adicionar a fila',command=adicionar_link)
+ctk.CTkButton(app,text='BAIXAR',command=baixar_itf)
 
 app.mainloop()#Chama a janela
 
-'''
 #BackEnd
 
 # FAZER  UM TRY CATH ! para se der erro continuar
 
+'''
 links = []
               
-
 def baixar_v_func(url):
     ydl_opts = {
         'format': 'bestvideo+bestaudio/best',
@@ -139,3 +149,5 @@ while True:
         break
     else:
         print("Opção ínvalida")
+
+'''
