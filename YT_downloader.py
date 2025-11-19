@@ -1,22 +1,23 @@
-
+import customtkinter as ctk
 from yt_dlp import YoutubeDL
 
+#FrontEnd
+'''
+ctk.set_appearance_mode('dark')
+
+app = ctk.CTk()
+app.title('YT Downloader')
+app.geometry('700x450')
+
+app.mainloop()#Chama a janela
+
+'''
+#BackEnd
+
+# FAZER  UM TRY CATH ! para se der erro continuar
+
 links = []
-
-def baixar_video():
-
-    if not links:
-        url = input("Insira a url do video: ")
-        if url == "0":
-            return
-        else:
-            baixar_v_func(url)
-    else:
-        while links:
-            for url in links:
-                baixar_v_func(url)
-                links.remove(url)
-                
+              
 
 def baixar_v_func(url):
     ydl_opts = {
@@ -52,6 +53,28 @@ def baixar_a_func(url):
         ydl.download(url)
 
 
+def baixar_video():
+
+    if not links:
+        url = input("Insira a url do video: ")
+        if url == "0":
+            return
+        else:
+            try:
+                baixar_v_func(url)
+            except:
+                print("Ocorreu algum erro! Verifique seu link")
+    else:
+        while links:
+            for url in links:
+                try:
+                    baixar_v_func(url)
+                    links.remove(url)
+                except:
+                    print("Erro no link do video")
+                    links.remove(url)
+
+
 def baixar_audio():
 
     if not links:
@@ -59,13 +82,19 @@ def baixar_audio():
         if url == "0":
             return
         else:
-            baixar_a_func(url)
+            try:
+                baixar_a_func(url)
+            except:
+                print("Ocorreu algum erro! Verifique seu link")
     else:
         while links:
             for url in links:
-                baixar_a_func(url)
-                links.remove(url)
-
+                try:
+                    baixar_a_func(url)
+                    links.remove(url)
+                except:
+                    print("Erro no link do video")
+                    links.remove(url)
 
 
 def adicionar_link():
@@ -84,7 +113,6 @@ def adicionar_link():
         else:
             print("Adicione um link de vídeo!")
             adicionar_link()
-
 
 
 def exibir_menu():
@@ -111,5 +139,3 @@ while True:
         break
     else:
         print("Opção ínvalida")
-
-
