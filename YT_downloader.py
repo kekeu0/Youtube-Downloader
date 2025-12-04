@@ -9,16 +9,33 @@ app = ctk.CTk()
 app.title('YT Downloader')
 app.geometry('700x350')
 
-cp_yt = ctk.CTkLabel(app,text='YT Downloader')
-cp_yt.pack(pady=10)
-
-cp_url = ctk.CTkEntry(app,placeholder_text="URL")
-cp_url.pack(pady=10)
+cp_yt = ctk.CTkLabel(app, text='YT Downloader', text_color="#9793D0",font=("Hammersmith One", 18))
+cp_yt.place(x=10, y=5)
 
 
+cp_url = ctk.CTkEntry(app, width=312, height=35, bg_color="gray",placeholder_text="URL", font=("Inknut Antiqua", 14, "bold"))
+cp_url.pack(pady=20)
 
-ctk.CTkButton(app,text='Adicionar a fila',command=adicionar_link)
-ctk.CTkButton(app,text='BAIXAR',command=baixar_itf)
+
+def printar_list():
+    ctk.CTkLabel(list_label, text=cp_url.get()).pack(pady=10)
+    cp_url.delete(0, ctk.END)
+
+list_label = ctk.CTkScrollableFrame(app, width=462, height=29)
+list_label.pack(pady=30)
+
+btn_add = ctk.CTkButton(app,text='ADICIONAR A FILA', fg_color="white", text_color="black", corner_radius=20, font=("Inknut Antiqua", 12), command=printar_list)
+btn_add.pack(pady=10)
+
+
+midias = ["video", "audio"]
+tipy_media = ctk.CTkComboBox(app, values=midias)
+tipy_media.pack(pady=10)
+
+
+btn_baixar = ctk.CTkButton(app,text='BAIXAR',text_color="black", corner_radius=20, fg_color="white",font=("Inknut Antiqua", 12))
+btn_baixar.pack(pady=30)
+
 
 app.mainloop()#Chama a janela
 
