@@ -7,34 +7,36 @@ ctk.set_appearance_mode('dark')
 
 app = ctk.CTk()
 app.title('YT Downloader')
-app.geometry('700x350')
+app.geometry('854x450')
+app.grid_columnconfigure((0, 1), weight=1)
 
-cp_yt = ctk.CTkLabel(app, text='YT Downloader', text_color="#9793D0",font=("Hammersmith One", 18))
+cp_yt = ctk.CTkLabel(app, text='YT Downloader', text_color="#9793D0",font=("Hammersmith One", 18, "bold"))
 cp_yt.place(x=10, y=5)
 
 
-cp_url = ctk.CTkEntry(app, width=312, height=35, bg_color="gray",placeholder_text="URL", font=("Inknut Antiqua", 14, "bold"))
-cp_url.pack(pady=20)
+cp_url = ctk.CTkEntry(app, width=400, height=35, bg_color="gray",placeholder_text="URL", font=("Inknut Antiqua", 14))
+cp_url.grid(row=0, column=0, padx=10, pady=(50, 30))
 
 
 def printar_list():
-    ctk.CTkLabel(list_label, text=cp_url.get()).pack(pady=10)
+    ctk.CTkLabel(list_label, text=cp_url.get(), font=("Inknut Antiqua", 12)).pack(pady=10)
     cp_url.delete(0, ctk.END)
 
-list_label = ctk.CTkScrollableFrame(app, width=462, height=29)
-list_label.pack(pady=30)
-
-btn_add = ctk.CTkButton(app,text='ADICIONAR A FILA', fg_color="white", text_color="black", corner_radius=20, font=("Inknut Antiqua", 12), command=printar_list)
-btn_add.pack(pady=10)
+list_label = ctk.CTkScrollableFrame(app, width=462, height=142)
+list_label.grid(row=1, column=0, padx=100, pady=10, sticky='ew', columnspan=3)
 
 
 midias = ["video", "audio"]
-tipy_media = ctk.CTkComboBox(app, values=midias)
-tipy_media.pack(pady=10)
+tipy_media = ctk.CTkComboBox(app, width=100, height=35,values=midias, font=("Inknut Antiqua", 12))
+tipy_media.grid(row=0, column=1, padx=(2, 12),  pady=(50, 30))
 
 
-btn_baixar = ctk.CTkButton(app,text='BAIXAR',text_color="black", corner_radius=20, fg_color="white",font=("Inknut Antiqua", 12))
-btn_baixar.pack(pady=30)
+btn_add = ctk.CTkButton(app,text='ADICIONAR A FILA', width=126, height=35, fg_color="white", text_color="black", corner_radius=20, font=("Inknut Antiqua", 12), command=printar_list)
+btn_add.grid(row=0, column=2, padx=20, pady=(50, 30))
+
+
+btn_baixar = ctk.CTkButton(app,text='BAIXAR', width=97, height=35, text_color="black", corner_radius=20, fg_color="white",font=("Inknut Antiqua", 12))
+btn_baixar.grid(row=2, column=0, padx=350, pady=(20, 30), sticky='ew', columnspan=3)
 
 
 app.mainloop()#Chama a janela
