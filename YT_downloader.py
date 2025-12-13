@@ -9,7 +9,7 @@ links_label = []
               
 def baixar_v_func(url):
     ydl_opts = {
-        'format': 'bestvideo+bestaudio/best',
+        'format': 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/mp4', #cop
         'outtmpl': '%(title)s.%(ext)s',
         'merge_output_format': 'mp4',
         'force_overwrite': True,
@@ -43,7 +43,12 @@ def baixar_a_func(url):
 
 def baixar():
     if not links:
-        return
+        if tipy_media.get() == "audio":
+            baixar_a_func(cp_url.get())
+            cp_url.delete(0, ctk.END)
+        else:
+            baixar_v_func(cp_url.get())
+            cp_url.delete(0, ctk.END)
     else:
         while links:
             for url, md, in zip(links, midia):
