@@ -1,0 +1,45 @@
+# PyInstaller (arquivos de build e executáveis)
+
+build/
+dist/
+*.spec
+*.manifest
+
+# Ambientes Virtuais (venv)
+
+venv/
+.venv/
+env/
+ENV/
+
+# Cache e arquivos compilados do Python
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Configurações de IDEs e Editores
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos do Sistema Operacional
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Específico do seu projeto (vídeos/áudios baixados para teste)
+
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.m4a
+*.part
+*.ytdl
+downloads/
