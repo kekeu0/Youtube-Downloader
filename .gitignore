@@ -1,7 +1,6 @@
 # PyInstaller (arquivos de build e executáveis)
 
 build/
-dist/
 *.spec
 *.manifest
 
